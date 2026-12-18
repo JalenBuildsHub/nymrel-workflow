@@ -1,0 +1,17 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import {append,create,digest,validate} from '../src/core.mjs';
+const revision='a'.repeat(40), host='https://example.com', logDigest=digest('tests'), artifactDigest=digest('build');
+const fresh=(allowPublish=true)=>create({revision,host,providers:['first','second'],allowPublish});
+const route=(run,provider='first',overrides={})=>append(run,'route',{provider,model:'sim',disclosure:'synthetic-only',costMicros:0,...overrides});
+const built=(allowPublish=true)=>append(append(route(fresh(allowPublish)),'tested',{revision,logDigest}),'built',{revision,testDigest:logDigest,artifactDigest});
+const intent=run=>append(run,'intent',{key:'release',artifactDigest});
+const deploy=run=>append(run,'deployed',{key:'release',artifactDigest,deployment:'deploy-a'});
+test('fresh worker switches after quota without losing constraints',()=>{const x=append(route(fresh(false)),'quota',{provider:'first',resetAt:null}); const y=route(JSON.parse(JSON.stringify(x)),'second');assert.equal(validate(y).activeProvider,'second');assert.equal(y.policy.allowPublish,false);assert.throws(()=>route(y,'first'),/denied/)});
+test('rejects cross-provider disclosure and unknown cost',()=>{assert.throws(()=>route(fresh(),'other'));assert.throws(()=>route(fresh(),'first',{disclosure:'private'}));assert.throws(()=>route(fresh(),'first',{costMicros:null}))});
+test('rejects wrong revision and artifact without tests',()=>{assert.throws(()=>append(route(fresh()),'tested',{revision:'c'.repeat(40),logDigest}));assert.throws(()=>append(fresh(),'built',{revision,testDigest:logDigest,artifactDigest}))});
+test('holds publication',()=>assert.throws(()=>intent(built(false)),/not authorized/));
+test('requires reconcile after interruption and forbids duplicate effects',()=>{const x=JSON.parse(JSON.stringify(intent(built())));assert.equal(validate(x).stage,'reconcile-before-retry');assert.throws(()=>intent(x));assert.throws(()=>append(x,'intent',{key:'different',artifactDigest}));assert.throws(()=>deploy(deploy(x)))});
+test('healthy old deployment is not accepted as intended',()=>{const x=deploy(intent(built())); assert.equal(validate(x).stage,'deployed-unverified');const d={host,artifactDigest,deployment:'older',probeDigest:digest('ok')};assert.throws(()=>append(x,'observed',d));assert.throws(()=>append(x,'observed',{...d,deployment:'deploy-a',host:'https://elsewhere.test'}));assert.equal(validate(append(x,'observed',{...d,deployment:'deploy-a'})).stage,'destination-attested')});
+test('evidence and authority edits break existing chain',()=>{const x=route(fresh());x.policy.allowPublish=false;assert.throws(()=>validate(x),/chain/);const y=route(fresh());y.events[0].data.costMicros=1;assert.throws(()=>validate(y),/chain/)});
+test('rejects malformed envelope, added fields and invalid origin',()=>{assert.throws(()=>create({revision,host:'https://example.com/path',providers:['first'],allowPublish:true}));assert.throws(()=>validate({...fresh(),secret:'x'}));assert.throws(()=>route(fresh(),'first',{extra:'x'}))});

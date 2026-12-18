@@ -1,0 +1,15 @@
+{
+  "name": "nymrel-workflow",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node src/cli.mjs demo",
+    "verify": "node src/cli.mjs verify"
+  },
+  "license": "MIT"
+}
