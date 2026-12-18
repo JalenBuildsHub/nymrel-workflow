@@ -30,3 +30,9 @@ The hash chain detects changes relative to a trusted head; it does not authentic
 [T3 Code](https://t3.codes/docs/portable-handoffs) already has cross-provider handoffs and [durable workflows](https://t3.codes/docs/workflows). [OpenCode](https://opencode.ai/docs/) and [Cline](https://docs.cline.bot/core-workflows/task-management) offer mature provider/task workflows. Our proposed test: interrupt a real owned release mid-run and see if a fresh worker can resume on another provider without losing an owner hold, double-triggering a deploy, or calling an old deployment live. This repository only passes the synthetic version today.
 
 Next: two real provider adapters behind a sandbox and a pinned preview deployment receipt. Then a guided beginner flow and an advanced policy/evidence view built on the same state machine.
+
+## Team learning prototype
+
+Run <code>node src/team-demo.mjs</code> with no account. Two simulated contributors seal a choice and evidence digest before either is revealed. A separate simulated reviewer records a decision without erasing dissent. A fresh worker can receive the lesson with no tool or publication authority. Counterevidence retires the lesson without rewriting the record. Only predefined synthetic actions and hashes cross the export boundary.
+
+This is an in-memory protocol exercise. Labels do not prove real actors, provider independence, blindness, or durable shared storage. Retirement blocks future export from the current state; it cannot recall a copy already exported. No private instructions, prompts, tool grants, or credentials are accepted by the demo. Before live collaboration, bind seats to provider-pool receipts and add durable atomic writes, actual evidence validation, a current-staleness check on import, and a blind held-out benchmark. The benchmark compares fresh agents with and without lessons on critical errors, repeated work, completion and cost, not whether they agree.
