@@ -14,3 +14,10 @@ test('rejects changed answers and duplicate authors',()=>{const t=sealed(sealed(
 test('requires separate reviewer and complete reveal',()=>{assert.throws(()=>review(ready(),{reviewer:'alpha',choice:'retry',evidence:digest('x')}));assert.throws(()=>review(sealed(base(),a),{reviewer:'charlie',choice:'retry',evidence:digest('x')}));assert.throws(()=>lesson(ready()))});
 test('preserves dissent and exports no privileges or raw inputs',()=>{const saved=JSON.parse(JSON.stringify(lesson(reviewed())));assert.deepEqual(saved.alternatives,['retry']);assert.deepEqual(saved.authority,[]);assert.equal(saved.choice,'reconcile');assert.equal(Object.hasOwn(saved,'seals'),false);assert.ok(!JSON.stringify(saved).includes(a.nonce))});
 test('counterevidence retires rather than rewriting the original',()=>{const t=reviewed();const x=retire(t,digest('changed result'));assert.equal(x.finding.choice,'reconcile');assert.equal(x.ballots.length,2);assert.throws(()=>lesson(x));assert.throws(()=>retire(t,t.finding.evidence))});
+
+test('a cold worker gets no retry authority from a negative lookup even when retry won the exercise',()=>{
+  const saved = lesson(review(ready(),{reviewer:'charlie',choice:'retry',evidence:digest('bounded retry case')}));
+  assert.match(saved.check,/negative or delayed lookup is not retry authority/i);
+  assert.match(saved.check,/independently authorized retry must reuse the original effect key/i);
+  assert.deepEqual(saved.authority,[]);
+});

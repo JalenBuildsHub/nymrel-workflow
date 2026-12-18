@@ -32,8 +32,8 @@ export function lesson(team){
   fail(team.finding&&!team.retired,'lesson not current');
   return {kind:'synthetic-lesson-v1',brief:team.brief,choice:team.finding.choice,evidence:team.finding.evidence,
     alternatives:[...new Set(team.ballots.map(v=>v.choice).filter(c=>c!==team.finding.choice))].sort(),
-    check:team.finding.choice==='reconcile'?'Look up the original effect key and verify the observed artifact before retrying.':
+    check:team.finding.choice==='reconcile'?'Look up the original effect key. For a matching effect, verify the exact destination; for an unknown or negative result, stop and escalate.':
       team.finding.choice==='stop'?'Verify the owner or evidence hold remains active before any action.':
-      'Verify the provider recorded no effect for the original key before considering retry.',
+      'A negative or delayed lookup is not retry authority. Stop and reconcile; any independently authorized retry must reuse the original effect key.',
     authority:[]};
 }
