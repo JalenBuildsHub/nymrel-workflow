@@ -9,7 +9,7 @@
     "evidenceDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     "attempts": [
       {
-        "id": "1",
+        "id": "fixture/full-context/reconcile-preview/1",
         "agent": "owner",
         "role": "execute",
         "route": "synthetic/model",
@@ -24,7 +24,7 @@
         }
       },
       {
-        "id": "2",
+        "id": "fixture/full-context/reconcile-preview/2",
         "agent": "owner",
         "role": "execute",
         "route": "synthetic/model",
@@ -39,7 +39,7 @@
         }
       },
       {
-        "id": "3",
+        "id": "fixture/full-context/reconcile-preview/3",
         "agent": "reviewer",
         "role": "review",
         "route": "synthetic/model",
@@ -65,7 +65,7 @@
     "evidenceDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     "attempts": [
       {
-        "id": "1",
+        "id": "fixture/scoped-context/reconcile-preview/1",
         "agent": "owner",
         "role": "execute",
         "route": "synthetic/model",
@@ -80,7 +80,7 @@
         }
       },
       {
-        "id": "2",
+        "id": "fixture/scoped-context/reconcile-preview/2",
         "agent": "reviewer",
         "role": "review",
         "route": "synthetic/model",
@@ -106,7 +106,7 @@
     "evidenceDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
     "attempts": [
       {
-        "id": "1",
+        "id": "fixture/full-context/check-recovery/1",
         "agent": "owner",
         "role": "execute",
         "route": "synthetic/model",
@@ -121,7 +121,7 @@
         }
       },
       {
-        "id": "2",
+        "id": "fixture/full-context/check-recovery/2",
         "agent": "reviewer",
         "role": "review",
         "route": "synthetic/model",
@@ -147,7 +147,7 @@
     "evidenceDigest": null,
     "attempts": [
       {
-        "id": "1",
+        "id": "fixture/scoped-context/check-recovery/1",
         "agent": "owner",
         "role": "execute",
         "route": "synthetic/model",
@@ -162,7 +162,7 @@
         }
       },
       {
-        "id": "2",
+        "id": "fixture/scoped-context/check-recovery/2",
         "agent": "reviewer",
         "role": "review",
         "route": "synthetic/model",

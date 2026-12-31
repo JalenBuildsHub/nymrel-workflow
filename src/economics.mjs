@@ -24,16 +24,18 @@ function add(c,a) {
     else c.apiSpendMicros = sum(c.apiSpendMicros, a.costMicros);
   }
 }
-export function summarizeRun(run) {
+function summarize(run, seen) {
   if (!run || !field(run.caseId) || !field(run.strategy) || !field(run.rubric) ||
       !['verified','rejected','blocked'].includes(run.outcome) || !integer(run.criticalMisses) ||
       !integer(run.humanInterventions) || !Array.isArray(run.attempts) ||
-      (run.outcome === 'verified' && (run.criticalMisses !== 0 || !/^[0-9a-f]{64}$/.test(run.evidenceDigest)))) {
+      (run.outcome === 'verified' && (run.criticalMisses !== 0 || typeof run.evidenceDigest !== 'string' || !/^[0-9a-f]{64}$/.test(run.evidenceDigest)))) {
     throw Error('invalid outcome or verification evidence');
   }
-  const seen=new Set(), totals=counters(), agents=new Map();
+  const totals=counters(), agents=new Map();
   for (const a of run.attempts) {
-    if (!a || !field(a.id) || !field(a.agent) || !field(a.role) || !field(a.route) || seen.has(a.id) ||
+    const id = a && Object.getOwnPropertyDescriptor(a,'id');
+    if (!id || !id.enumerable || !Object.hasOwn(id,'value') || !field(id.value) || seen.has(id.value) ||
+        !field(a.agent) || !field(a.role) || !field(a.route) ||
         !['completed','failed','quota','truncated'].includes(a.status) ||
         !['api','included','unknown'].includes(a.billing) ||
         (a.billing === 'api' ? a.costMicros !== null && !integer(a.costMicros) : a.costMicros !== null) ||
@@ -41,7 +43,7 @@ export function summarizeRun(run) {
           a.usage.cachedInput > a.usage.input || a.usage.reasoning > a.usage.output))) {
       throw Error('invalid or duplicate attempt');
     }
-    seen.add(a.id);
+    seen.add(id.value);
     const key = JSON.stringify([a.agent,a.role,a.route]);
     if (!agents.has(key)) agents.set(key,{agent:a.agent,role:a.role,route:a.route,...counters()});
     add(agents.get(key),a);
@@ -52,12 +54,15 @@ export function summarizeRun(run) {
     ...totals,agents:[...agents.values()]};
 }
 
+export function summarizeRun(run) { return summarize(run, new Set()); }
+
 export function compareRuns(runs) {
   if (!Array.isArray(runs) || !runs.length) throw Error('runs required');
   const strategies = new Map();
   const cases = new Map();
+  const attempts = new Set();
   for (const raw of runs) {
-    const r=summarizeRun(raw);
+    const r=summarize(raw, attempts);
     if (cases.has(r.caseId) && cases.get(r.caseId) !== r.rubric) throw Error('different rubrics for the same case');
     cases.set(r.caseId,r.rubric);
     if (!strategies.has(r.strategy)) strategies.set(r.strategy,new Map());

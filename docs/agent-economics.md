@@ -46,6 +46,15 @@ Log identifiers and totals only, not raw prompts, keys or customer data. The
 ledger is not a billing/permission enforcement system, does not verify the
 contents behind an evidence digest, and cannot audit omitted attempts.
 
+Each attempt must have a stable, globally unique receipt ID across the entire
+paired comparison, including every case and strategy. A duplicate fails the
+whole comparison rather than inflating costs or counting the same invocation
+as independent evidence. Retain the original identity when rereading or replaying
+a receipt. A genuinely separate invocation (including an actual retry) or
+documented quota rejection gets its own unique receipt ID. Do not rename a reused
+receipt to make it count twice.
+The prototype checks supplied identifiers, not provider identity or completeness.
+
 Try without an account:
 ```sh
 node src/economics-cli.mjs examples/paired-economics.synthetic.json

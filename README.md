@@ -37,4 +37,18 @@ Next: two real provider adapters behind a sandbox and a pinned preview deploymen
 
 Run <code>node src/team-demo.mjs</code> with no account. Two simulated contributors seal a choice and evidence digest before either is revealed. A separate simulated reviewer records a decision without erasing dissent. A fresh worker can receive the lesson with no tool or publication authority. Counterevidence retires the lesson without rewriting the record. Only predefined synthetic actions and hashes cross the export boundary.
 
+Every transition and lesson export revalidates the complete serialized state,
+including all revealed commitments, reviewer separation and the exact choice and
+evidence. The review also has an unsigned integrity digest that binds it to the
+sealed and revealed inputs. Returned states are immutable snapshots; export
+contains only the validated action choices, digest-shaped values and fixed
+guidance, never the internal seals, reviewer record or nonces. Old reviewed
+prototype snapshots without the review digest fail closed; recreate the
+synthetic exercise rather than adding an unverified digest to a stale packet.
+
+These structural checks cannot establish that a 64-character hexadecimal value
+is actually a digest of approved synthetic evidence. They do not prevent a
+caller from constructing a different, self-consistent unsigned transcript or
+replaying an older copy.
+
 This is an in-memory protocol exercise. Labels do not prove real actors, provider independence, blindness, or durable shared storage. Retirement blocks future export from the current state; it cannot recall a copy already exported. No private instructions, prompts, tool grants, or credentials are accepted by the demo. Before live collaboration, bind seats to provider-pool receipts and add durable atomic writes, actual evidence validation, a current-staleness check on import, and a blind held-out benchmark. The benchmark compares fresh agents with and without lessons on critical errors, repeated work, completion and cost, not whether they agree.
