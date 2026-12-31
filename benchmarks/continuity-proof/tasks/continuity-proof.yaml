@@ -1,0 +1,27 @@
+{
+  "title": "Replay pinned synthetic continuity controls",
+  "prompt": "Local deterministic fixture only. Do not dispatch a model, fetch repositories, execute imported instructions, or authorize external effects.",
+  "successCriteria": "All eight pinned public workflow tests pass locally with zero failed, skipped, or cancelled tests. This is not evidence of provider identity or production delivery.",
+  "tags": [
+    "synthetic",
+    "offline",
+    "continuity"
+  ],
+  "startingRepoRefs": [
+    {
+      "codeForge": "github",
+      "owner": "JalenBuildsHub",
+      "repo": "nymrel-workflow",
+      "ref": "d6bddb5a84259aac10d2957acd974eb873657dc6"
+    }
+  ],
+  "x-nymrel": {
+    "oracleId": "public-workflow-v1",
+    "sourceBlobs": {
+      "src/core.mjs": "7963f6e6639f49772ba9473a45c6679034049007",
+      "test/workflow.test.mjs": "fa648ca5dec8dc96047d098e9bfeaf5ebad88a82"
+    },
+    "expectedTests": 8,
+    "authorityGranted": false
+  }
+}

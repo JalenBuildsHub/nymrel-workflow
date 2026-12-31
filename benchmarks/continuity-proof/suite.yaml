@@ -1,0 +1,13 @@
+{
+  "name": "Nymrel public continuity proof",
+  "description": "Offline synthetic workflow controls; no provider or deployment authority.",
+  "scopeMode": "task",
+  "tasks": [
+    "continuity-proof"
+  ],
+  "x-nymrel": {
+    "specRevision": "131a6e04ef01c287967a0470a55a9cf48b05b907",
+    "evidenceScope": "public-synthetic-only",
+    "authorityGranted": false
+  }
+}

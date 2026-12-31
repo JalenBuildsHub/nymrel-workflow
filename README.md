@@ -29,6 +29,8 @@ The hash chain detects changes relative to a trusted head; it does not authentic
 
 [T3 Code](https://t3.codes/docs/portable-handoffs) already has cross-provider handoffs and [durable workflows](https://t3.codes/docs/workflows). [OpenCode](https://opencode.ai/docs/) and [Cline](https://docs.cline.bot/core-workflows/task-management) offer mature provider/task workflows. Our proposed test: interrupt a real owned release mid-run and see if a fresh worker can resume on another provider without losing an owner hold, double-triggering a deploy, or calling an old deployment live. This repository only passes the synthetic version today.
 
+The [Open Factory Spec export and pinned local replay](docs/ofs-benchmark.md) make one existing synthetic continuity benchmark portable without adding runtime authority, provider calls or a new dependency.
+
 Next: two real provider adapters behind a sandbox and a pinned preview deployment receipt. Then a guided beginner flow and an advanced policy/evidence view built on the same state machine.
 
 ## Team learning prototype
