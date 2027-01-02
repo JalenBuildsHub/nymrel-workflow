@@ -9,7 +9,13 @@
   "scripts": {
     "test": "node --test",
     "demo": "node src/cli.mjs demo",
-    "verify": "node src/cli.mjs verify"
+    "verify": "node src/cli.mjs verify",
+    "team-demo": "node src/team-demo.mjs",
+    "economics": "node src/economics-cli.mjs examples/paired-economics.synthetic.json",
+    "benchmark:verify": "node src/ofs-benchmark.mjs verify",
+    "benchmark:replay": "node src/ofs-benchmark.mjs replay",
+    "check:syntax": "node scripts/syntax-check.mjs",
+    "check:hygiene": "node scripts/public-hygiene-check.mjs"
   },
   "license": "MIT"
 }
