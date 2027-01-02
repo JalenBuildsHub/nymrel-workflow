@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Node ${{ matrix.node-version }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node-version: ["20", "22"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Check ESM syntax across all modules
+        run: npm run check:syntax
+
+      - name: Run public zero-leak hygiene check
+        run: npm run check:hygiene
+
+      - name: Run full zero-dependency test suite
+        run: npm test
+
+      - name: Verify and replay pinned OFS continuity benchmark
+        run: |
+          npm run benchmark:verify
+          npm run benchmark:replay
+
+      - name: Smoke-test offline CLIs (demo, verify, team-demo, economics)
+        run: |
+          node --input-type=module -e "import { execFileSync } from 'node:child_process'; import { mkdtempSync, rmSync } from 'node:fs'; import { tmpdir } from 'node:os'; import { join } from 'node:path'; const dir = mkdtempSync(join(tmpdir(), 'nymrel-wf-ci-')); const pkt = join(dir, 'demo.json'); try { execFileSync(process.execPath, ['src/cli.mjs', 'demo', pkt], { stdio: 'inherit' }); execFileSync(process.execPath, ['src/cli.mjs', 'verify', pkt], { stdio: 'inherit' }); } finally { rmSync(dir, { recursive: true, force: true }); }"
+          npm run team-demo
+          npm run economics
